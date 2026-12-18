@@ -29,7 +29,7 @@ void initGPIO(void)
     GPIOE_OSPEEDR &= ~GPIOE_LED_FIELDS_MASK;
     GPIOE_PUPDR &= ~GPIOE_LED_FIELDS_MASK;
 
-    /* Настраиваем PF6 и PF7 как входы с подтяжкой к питанию */
+    /* Настраиваем PF8 и PF7 как входы с подтяжкой к питанию */
     GPIOF_MODER &= ~GPIOF_BUTTON_FIELDS_MASK;
     GPIOF_PUPDR = (GPIOF_PUPDR & ~GPIOF_BUTTON_FIELDS_MASK) | GPIOF_BUTTON_PULLUP;
 }
