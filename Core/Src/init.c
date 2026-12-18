@@ -13,15 +13,15 @@ void initGPIO(void)
     (void)clockStatus;
 
     /* Сбрасываем состояние светодиодов */
-    *(volatile uint32_t*)0x40020C18UL = 0x70UL << 16; /* GPIOD_BSRR */
+    *(volatile uint32_t*)0x40020C18UL = 0x3800UL << 16; /* GPIOD_BSRR */
     GPIOE_BSRR = LED_PORT_E_MASK << 16;
 
-    /* PD4-PD6: прямое обращение к памяти по абсолютным адресам регистров GPIO D */
+    /* PD13, PD12 и PD11: прямое обращение к памяти по абсолютным адресам регистров GPIO D */
     *(volatile uint32_t*)0x40020C00UL =
-        (*(volatile uint32_t*)0x40020C00UL & ~0x00003F00UL) | 0x00001500UL; /* MODER: выход */
-    *(volatile uint32_t*)0x40020C04UL &= ~0x70UL;       /* OTYPER: push-pull */
-    *(volatile uint32_t*)0x40020C08UL &= ~0x00003F00UL; /* OSPEEDR: низкая скорость */
-    *(volatile uint32_t*)0x40020C0CUL &= ~0x00003F00UL; /* PUPDR: без подтяжки */
+        (*(volatile uint32_t*)0x40020C00UL & ~0x0FC00000UL) | 0x05400000UL; /* MODER: выход */
+    *(volatile uint32_t*)0x40020C04UL &= ~0x3800UL;       /* OTYPER: push-pull */
+    *(volatile uint32_t*)0x40020C08UL &= ~0x0FC00000UL; /* OSPEEDR: низкая скорость */
+    *(volatile uint32_t*)0x40020C0CUL &= ~0x0FC00000UL; /* PUPDR: без подтяжки */
 
     /* PE3-PE5: настройка выходов через собственные директивы и макросы */
     GPIOE_MODER = (GPIOE_MODER & ~GPIOE_LED_FIELDS_MASK) | GPIOE_LED_OUTPUT_MODE;

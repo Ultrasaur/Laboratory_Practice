@@ -6,9 +6,9 @@ static void setLeds(uint8_t ledCount)
     uint32_t portDSet = 0UL;
     uint32_t portESet = 0UL;
 
-    if (ledCount >= 1U) portDSet |= (1UL << 4);
-    if (ledCount >= 2U) portDSet |= (1UL << 5);
-    if (ledCount >= 3U) portDSet |= (1UL << 6);
+    if (ledCount >= 1U) portDSet |= (1UL << 13);
+    if (ledCount >= 2U) portDSet |= (1UL << 12);
+    if (ledCount >= 3U) portDSet |= (1UL << 11);
 
     if (ledCount >= 4U) portESet |= (1UL << 3);
     if (ledCount >= 5U) portESet |= (1UL << 4);
