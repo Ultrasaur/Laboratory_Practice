@@ -13,16 +13,17 @@ void initGPIO(void)
     (void)clockStatus;
 
     /* Сбрасываем состояние светодиодов */
-    GPIOD_BSRR = LED_PORT_D_MASK << 16;
+    *(volatile uint32_t*)0x40020C18UL = 0x70UL << 16; /* GPIOD_BSRR */
     GPIOE_BSRR = LED_PORT_E_MASK << 16;
 
-    /* Настраиваем PD4-PD6 как выходы */
-    GPIOD_MODER = (GPIOD_MODER & ~GPIOD_LED_FIELDS_MASK) | GPIOD_LED_OUTPUT_MODE;
-    GPIOD_OTYPER &= ~LED_PORT_D_MASK;
-    GPIOD_OSPEEDR &= ~GPIOD_LED_FIELDS_MASK;
-    GPIOD_PUPDR &= ~GPIOD_LED_FIELDS_MASK;
+    /* PD4-PD6: прямое обращение к памяти по абсолютным адресам регистров GPIO D */
+    *(volatile uint32_t*)0x40020C00UL =
+        (*(volatile uint32_t*)0x40020C00UL & ~0x00003F00UL) | 0x00001500UL; /* MODER: выход */
+    *(volatile uint32_t*)0x40020C04UL &= ~0x70UL;       /* OTYPER: push-pull */
+    *(volatile uint32_t*)0x40020C08UL &= ~0x00003F00UL; /* OSPEEDR: низкая скорость */
+    *(volatile uint32_t*)0x40020C0CUL &= ~0x00003F00UL; /* PUPDR: без подтяжки */
 
-    /* Настраиваем PE3-PE5 как выходы */
+    /* PE3-PE5: настройка выходов через собственные директивы и макросы */
     GPIOE_MODER = (GPIOE_MODER & ~GPIOE_LED_FIELDS_MASK) | GPIOE_LED_OUTPUT_MODE;
     GPIOE_OTYPER &= ~LED_PORT_E_MASK;
     GPIOE_OSPEEDR &= ~GPIOE_LED_FIELDS_MASK;
