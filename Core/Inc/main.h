@@ -14,8 +14,8 @@
 #define GPIOE_LED_FIELDS_MASK     0x00000FC0UL
 #define GPIOE_LED_OUTPUT_MODE     0x00000540UL
 
-#define GPIOF_BUTTON_FIELDS_MASK  0x0000F000UL
-#define GPIOF_BUTTON_PULLUP       0x00005000UL
+#define GPIOF_BUTTON_FIELDS_MASK  0x0003C000UL
+#define GPIOF_BUTTON_PULLUP       0x00014000UL
 
 /* Настройка системного таймера */
 #define SYSTICK_TICK_RATE_HZ      1000UL
@@ -23,7 +23,7 @@
 #define SYSTICK_COUNTFLAG_MASK    (1UL << 16)
 
 /* Кнопки */
-#define BUTTON1_MASK              (1UL << 6)
+#define BUTTON1_MASK              (1UL << 8)
 #define BUTTON2_MASK              (1UL << 7)
 #define DEBOUNCE_TIME_MS          20U
 
