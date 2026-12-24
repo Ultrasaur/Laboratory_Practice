@@ -1,3 +1,4 @@
+#include "stm32f4xx.h"
 #include "main.h"
 #include "registers.h"
 
@@ -30,8 +31,8 @@ void initGPIO(void)
     GPIOE_PUPDR &= ~GPIOE_LED_FIELDS_MASK;
 
     /* Настраиваем PF8 и PF7 как входы с подтяжкой к питанию */
-    GPIOF_MODER &= ~GPIOF_BUTTON_FIELDS_MASK;
-    GPIOF_PUPDR = (GPIOF_PUPDR & ~GPIOF_BUTTON_FIELDS_MASK) | GPIOF_BUTTON_PULLUP;
+    MODIFY_REG(GPIOF->MODER, GPIOF_BUTTON_FIELDS_MASK, 0UL);
+    MODIFY_REG(GPIOF->PUPDR, GPIOF_BUTTON_FIELDS_MASK, GPIOF_BUTTON_PULLUP);
 }
 
 void initSysTick(void)
