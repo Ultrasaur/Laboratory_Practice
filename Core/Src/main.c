@@ -1,6 +1,12 @@
 #include "main.h"
 #include "registers.h"
 
+/* Переменные для наблюдения в STMViewer */
+volatile uint8_t groupSize = 1U;
+volatile uint8_t ledCount = 0U;
+volatile uint8_t button1State;
+volatile uint8_t button2State;
+
 static void setLeds(uint8_t ledCount)
 {
     uint32_t portDSet = 0UL;
@@ -20,7 +26,7 @@ static void setLeds(uint8_t ledCount)
 }
 
 static uint8_t buttonPressed(uint32_t pinMask,
-                             uint8_t *stableState,
+                             volatile uint8_t *stableState,
                              uint8_t *counter)
 {
     uint8_t currentState = (GPIOF_IDR & pinMask) != 0UL;
@@ -52,11 +58,6 @@ static uint8_t buttonPressed(uint32_t pinMask,
 
 int main(void)
 {
-    uint8_t groupSize = 1U;
-    uint8_t ledCount = 0U;
-
-    uint8_t button1State;
-    uint8_t button2State;
     uint8_t button1Counter = 0U;
     uint8_t button2Counter = 0U;
 
